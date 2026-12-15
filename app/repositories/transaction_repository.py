@@ -95,6 +95,11 @@ class FileBasedTransactionRepository:
         filtered_transactions = [transaction for transaction in transactions if transaction.transaction_type == transaction_type]
         return filtered_transactions[offset: offset+limit] , len(filtered_transactions)
 
+    def filter_by_category(self, transaction_category: TransactionCategory, offset: int = 0, limit: int = 10) -> tuple[List[Transaction], int]:
+        transactions = self.read_all()
+        filtered_transactions = [transaction for transaction in transactions if transaction.category == transaction_category]
+        return filtered_transactions[offset: offset+limit] , len(filtered_transactions)
+
 
     # transactions = self.read_all()
     # for transaction in transactions:
