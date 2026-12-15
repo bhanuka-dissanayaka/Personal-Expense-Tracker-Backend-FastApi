@@ -6,7 +6,7 @@ from fastapi import APIRouter
 from fastapi.params import Query
 from starlette import status
 
-from app.enum.transaction import TransactionType
+from app.enum.transaction import TransactionType, TransactionCategory
 from app.repositories.transaction_repository import FileBasedTransactionRepository
 from app.schemas.transaction import TransactionResponse, TransactionCreate, TransactionListResponse, TransactionUpdate, \
     DeleteResponse
@@ -64,4 +64,12 @@ def filter_by_type(
 ):
     return transaction_service.filter_transactions_by_type(transaction_type,offset=offset, limit=limit)
 
+
+@router.get("/transactions/category/{transaction_category}", response_model=TransactionListResponse)
+def filter_by_type(
+    transaction_category: TransactionCategory,
+    offset: int = Query(default=0, le=0),
+    limit: int = Query(default=10, ge=1, le=50)
+):
+    return transaction_service.filter_transactions_by_category(transaction_category=transaction_category,offset=offset, limit=limit)
 

@@ -1,4 +1,4 @@
-from app.enum.transaction import TransactionType
+from app.enum.transaction import TransactionType, TransactionCategory
 from app.repositories.transaction_repository import FileBasedTransactionRepository
 
 class TransactionNotFoundError(Exception):
@@ -46,3 +46,11 @@ class TransactionService:
             "total": total
         }
 
+    def filter_transactions_by_category(self, transaction_category: TransactionCategory,  offset: int = 0, limit: int = 10):
+        transactions,total = self.repository.filter_by_category(transaction_category=transaction_category, offset=offset, limit=limit)
+        return {
+            "transactions": transactions,
+            "limit": limit,
+            "offset": offset,
+            "total": total
+        }
