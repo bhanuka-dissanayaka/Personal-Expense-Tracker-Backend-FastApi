@@ -1,3 +1,4 @@
+from app.enum.transaction import TransactionType
 from app.repositories.transaction_repository import FileBasedTransactionRepository
 
 class TransactionNotFoundError(Exception):
@@ -36,4 +37,12 @@ class TransactionService:
             raise TransactionNotFoundError("Transaction not found")
         return {"message": "Transaction deleted successfully"}
 
+    def filter_transactions_by_type(self, transaction_type: TransactionType,  offset: int = 0, limit: int = 10):
+        transactions,total = self.repository.filter_by_type(transaction_type=transaction_type, offset=offset, limit=limit)
+        return {
+            "transactions": transactions,
+            "limit": limit,
+            "offset": offset,
+            "total": total
+        }
 

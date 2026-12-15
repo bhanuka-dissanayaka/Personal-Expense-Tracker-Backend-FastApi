@@ -6,6 +6,7 @@ from fastapi import APIRouter
 from fastapi.params import Query
 from starlette import status
 
+from app.enum.transaction import TransactionType
 from app.repositories.transaction_repository import FileBasedTransactionRepository
 from app.schemas.transaction import TransactionResponse, TransactionCreate, TransactionListResponse, TransactionUpdate, \
     DeleteResponse
@@ -54,3 +55,13 @@ def delete_transaction(transaction_id: int):
             status_code=status.HTTP_404_NOT_FOUND,
             detail=str(exc)
         )
+
+@router.get("/transactions/type/{transaction_type}", response_model=TransactionListResponse)
+def filter_by_type(
+    transaction_type: TransactionType,
+    offset: int = Query(default=0, le=0),
+    limit: int = Query(default=10, ge=1, le=50)
+):
+    return transaction_service.filter_transactions_by_type(transaction_type,offset=offset, limit=limit)
+
+

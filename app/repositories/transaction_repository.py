@@ -90,6 +90,12 @@ class FileBasedTransactionRepository:
         self.save_all(transactions=new_list)
         return True
 
+    def filter_by_type(self, transaction_type: TransactionType, offset: int = 0, limit: int = 10) -> tuple[List[Transaction], int]:
+        transactions = self.read_all()
+        filtered_transactions = [transaction for transaction in transactions if transaction.transaction_type == transaction_type]
+        return filtered_transactions[offset: offset+limit] , len(filtered_transactions)
+
+
     # transactions = self.read_all()
     # for transaction in transactions:
     #     if transaction.id == transaction_id:
