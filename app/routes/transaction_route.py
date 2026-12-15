@@ -9,7 +9,7 @@ from starlette import status
 from app.enum.transaction import TransactionType, TransactionCategory
 from app.repositories.transaction_repository import FileBasedTransactionRepository
 from app.schemas.transaction import TransactionResponse, TransactionCreate, TransactionListResponse, TransactionUpdate, \
-    DeleteResponse
+    DeleteResponse, FinancialSummaryResponse
 from app.services.transaction_service import TransactionService, TransactionNotFoundError
 
 router = APIRouter(tags=["Transactions"])
@@ -73,3 +73,6 @@ def filter_by_type(
 ):
     return transaction_service.filter_transactions_by_category(transaction_category=transaction_category,offset=offset, limit=limit)
 
+@router.get("/summary}", response_model=FinancialSummaryResponse)
+def get_summary():
+    return transaction_service.get_financial_summary()
