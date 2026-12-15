@@ -1,0 +1,39 @@
+from app.repositories.transaction_repository import FileBasedTransactionRepository
+
+class TransactionNotFoundError(Exception):
+    pass
+
+class TransactionService:
+    def __init__(self, repository: FileBasedTransactionRepository):
+        self.repository = repository
+
+    def create_transaction(self, data):
+        return self.repository.create(data.model_dump())
+
+    def get_all_transaction(self, offset: int = 0, limit: int = 0):
+        transactions, total = self.repository.get_all(offset, limit)
+        return {
+            "transactions": transactions,
+            "limit": limit,
+            "offset": offset,
+            "total": total
+        }
+    def get_transaction(self, transaction_id: int):
+        transaction = self.repository.get_by_id(transaction_id=transaction_id)
+        if transaction is None:
+            raise TransactionNotFoundError("Transaction not found")
+        return transaction
+
+    def update_transaction(self, transaction_id: int, data):
+        transaction = self.repository.update(transaction_id=transaction_id, data=data.model_dump())
+        if transaction is None:
+            raise TransactionNotFoundError("Transaction not found")
+        return transaction
+
+    def delete_transaction(self, transaction_id: int):
+        transaction = self.repository.delete(transaction_id=transaction_id)
+        if not transaction:
+            raise TransactionNotFoundError("Transaction not found")
+        return {"message": "Transaction deleted successfully"}
+
+
