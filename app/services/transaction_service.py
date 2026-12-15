@@ -1,5 +1,9 @@
 from app.enum.transaction import TransactionType, TransactionCategory
 from app.repositories.transaction_repository import FileBasedTransactionRepository
+from decimal import Decimal
+
+from app.schemas.transaction import FinancialSummaryResponse
+
 
 class TransactionNotFoundError(Exception):
     pass
@@ -54,3 +58,16 @@ class TransactionService:
             "offset": offset,
             "total": total
         }
+
+    def get_financial_summary(self) -> dict[str, Decimal | int]:
+        transactions = self.repository.read_all()
+        total_income = sum((transaction.amount for transaction in transactions if transaction.transaction_type==TransactionType.INCOME),Decimal("0.00"))
+        total_expenses = sum((transaction.amount for transaction in transactions if transaction.transaction_type==TransactionType.EXPENSE),Decimal("0.00"))
+        return {
+            "total_income": total_income,
+            "total_expenses": total_expenses,
+            "balance": total_income - total_expenses,
+            "total_transactions": len(transactions)
+        }
+
+
